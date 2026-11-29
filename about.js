@@ -1,208 +1,94 @@
 document.addEventListener("DOMContentLoaded", () => {
+    const STORAGE_KEY = "hasilMasukanAboutSuaraIndependen";
 
-    const inputCari = document.getElementById("cari");
-    const daftarBand = document.getElementById("daftar");
-    const totalEl = document.getElementById("total");
+    const form = document.getElementById("formAbout");
+    if (form) {
+        const namaInput = form.querySelector("[name='nama']");
+        const kategoriSelect = form.querySelector("[name='kategori']");
+        const pesanTextarea = form.querySelector("[name='pesan']");
 
-    if (inputCari && daftarBand) {
-        const semuaBand = Array.from(daftarBand.querySelectorAll(".band-item, .kartu-band")).map((el) => {
-            const namaBand = el.querySelector("h3")?.textContent.trim() || "";
-            const genreBand = el.querySelector("p")?.textContent.trim() || "";
-            return { nama: namaBand, genre: genreBand };
-        });
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
 
-        function renderBand(list) {
-            daftarBand.innerHTML = "";
+            const nama = namaInput?.value.trim() || "";
+            const kategori = kategoriSelect?.value.trim() || "";
+            const pesan = pesanTextarea?.value.trim() || "";
 
-            if (totalEl) {
-                totalEl.textContent = String(list.length);
-            }
-
-            if (list.length === 0) {
-                const kosong = document.createElement("p");
-                kosong.className = "band-kosong";
-                kosong.textContent = "Band atau genre yang dicari tidak ditemukan.";
-                daftarBand.appendChild(kosong);
+            if (!nama) {
+                alert("Nama lengkap wajib diisi.");
+                namaInput?.focus();
                 return;
             }
 
-            list.forEach((item) => {
-                const card = document.createElement("div");
-                card.className = "band-item";
+            if (!kategori) {
+                alert("Silakan pilih kategori masukan terlebih dahulu.");
+                kategoriSelect?.focus();
+                return;
+            }
 
-                const h3 = document.createElement("h3");
-                h3.textContent = item.nama;
+            if (!pesan) {
+                alert("Pesan atau harapan wajib diisi.");
+                pesanTextarea?.focus();
+                return;
+            }
 
-                const p = document.createElement("p");
-                p.textContent = item.genre;
+            try {
+                sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ nama, kategori, pesan }));
+            } catch (err) {
+                console.warn("Gagal menyimpan data masukan ke sessionStorage.", err);
+            }
 
-                card.append(h3, p);
-                daftarBand.appendChild(card);
-            });
+            window.location.href = "about(hasil).html";
+        });
+    }
+
+    const hasilContainer = document.getElementById("hasil-about");
+    if (hasilContainer) {
+        let data = null;
+        try {
+            const raw = sessionStorage.getItem(STORAGE_KEY);
+            data = raw ? JSON.parse(raw) : null;
+        } catch {
+            data = null;
         }
 
-        inputCari.addEventListener("input", () => {
-            const kataKunci = inputCari.value.trim().toLowerCase();
-            if (!kataKunci) {
-                renderBand(semuaBand);
-                return;
-            }
+        hasilContainer.innerHTML = "";
 
-            const hasilFilter = semuaBand.filter(
-                (b) =>
-                    b.nama.toLowerCase().includes(kataKunci) ||
-                    b.genre.toLowerCase().includes(kataKunci)
-            );
-            renderBand(hasilFilter);
-        });
-    }
+        if (!data) {
+            const kosong = document.createElement("p");
+            kosong.className = "hasil-kosong-teks";
+            kosong.textContent = "Belum ada masukan yang dikirim dari halaman About.";
+            hasilContainer.appendChild(kosong);
+            return;
+        }
 
-    // 2. Validasi wajib isi & tampilkan hasil langsung di bawah form
-    const formSection = document.querySelector(".form-section");
-    const form = formSection ? formSection.querySelector("form") : null;
-    if (!form) return;
+        const kelasKategori = {
+            "Konsep & Suasana": "kategori-konsep",
+            "Saran Pengisi Acara": "kategori-lineup",
+            "Fasilitas & Kenyamanan": "kategori-fasilitas"
+        };
 
-    const namaInput = form.querySelector("[name='nama']");
-    const emailInput = form.querySelector("[name='email']");
-    const bandSelect = form.querySelector("[name='band']");
-    const pesanTextarea = form.querySelector("[name='pesan']");
-    const submitBtn = form.querySelector("button[type='submit']");
-
-    let hasilContainer = document.getElementById("hasil-masukan");
-    if (!hasilContainer) {
-        hasilContainer = document.createElement("div");
-        hasilContainer.id = "hasil-masukan";
-        hasilContainer.className = "hasil-masukan";
-        formSection.appendChild(hasilContainer);
-    }
-
-    const statusPesan = document.createElement("p");
-    statusPesan.className = "status-form";
-    statusPesan.setAttribute("role", "status");
-    statusPesan.style.display = "none";
-    form.insertBefore(statusPesan, submitBtn);
-
-    function setInvalid(field, isInvalid) {
-        if (!field) return;
-        field.classList.toggle("input-error", isInvalid);
-        field.setAttribute("aria-invalid", isInvalid ? "true" : "false");
-    }
-
-    [namaInput, emailInput, bandSelect, pesanTextarea].forEach((el) => {
-        el?.addEventListener("input", () => {
-            setInvalid(el, false);
-            if (statusPesan.style.display === "block") {
-                statusPesan.style.display = "none";
-            }
-        });
-        el?.addEventListener("change", () => {
-            setInvalid(el, false);
-        });
-    });
-
-    function tampilkanStatus(teks, tipe = "error") {
-        statusPesan.textContent = teks;
-        statusPesan.className = `status-form status-${tipe}`;
-        statusPesan.style.display = "block";
-    }
-
-    function buatKartuHasil(data) {
         const kartu = document.createElement("article");
-        kartu.className = "kartu-masukan";
+        kartu.className = "kartu-hasil-about aktif-tampil";
+        if (kelasKategori[data.kategori]) {
+            kartu.classList.add(kelasKategori[data.kategori]);
+        }
 
-        const header = document.createElement("div");
-        header.className = "kartu-masukan-header";
+        kartu.innerHTML = `
+            <div class="poin-item">
+                <span class="poin-label">1. Pengirim</span>
+                <strong>${data.nama}</strong>
+            </div>
+            <div class="poin-item">
+                <span class="poin-label">2. Kategori Masukan</span>
+                <span class="badge-kategori">${data.kategori}</span>
+            </div>
+            <div class="poin-item">
+                <span class="poin-label">3. Pesan & Harapan</span>
+                <p class="isi-pesan-about">${data.pesan}</p>
+            </div>
+        `;
 
-        const namaEl = document.createElement("h3");
-        namaEl.textContent = data.nama;
-
-        const bandEl = document.createElement("span");
-        bandEl.className = "badge-band";
-        bandEl.textContent = data.band;
-
-        header.append(namaEl, bandEl);
-
-        const emailEl = document.createElement("p");
-        emailEl.className = "email-pengunjung";
-        emailEl.textContent = data.email;
-
-        const pesanEl = document.createElement("p");
-        pesanEl.className = "isi-pesan";
-        pesanEl.textContent = data.pesan;
-
-        const waktuEl = document.createElement("p");
-        waktuEl.className = "waktu-masukan";
-        waktuEl.textContent = data.waktu;
-
-        kartu.append(header, emailEl, pesanEl, waktuEl);
-        return kartu;
+        hasilContainer.appendChild(kartu);
     }
-
-    form.addEventListener("submit", (event) => {
-        event.preventDefault();
-
-        [namaInput, emailInput, bandSelect, pesanTextarea].forEach((el) => setInvalid(el, false));
-
-        const nama = namaInput?.value.trim() || "";
-        const email = emailInput?.value.trim() || "";
-        const band = bandSelect?.value.trim() || "";
-        const pesan = pesanTextarea?.value.trim() || "";
-
-        if (!nama) {
-            setInvalid(namaInput, true);
-            tampilkanStatus("Kolom Nama wajib diisi.", "error");
-            namaInput.focus();
-            return;
-        }
-
-        if (!email) {
-            setInvalid(emailInput, true);
-            tampilkanStatus("Kolom Email wajib diisi.", "error");
-            emailInput.focus();
-            return;
-        }
-
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-            setInvalid(emailInput, true);
-            tampilkanStatus("Format email tidak valid (contoh: nama@email.com).", "error");
-            emailInput.focus();
-            return;
-        }
-
-        if (!band) {
-            setInvalid(bandSelect, true);
-            tampilkanStatus("Band Favorit wajib dipilih.", "error");
-            bandSelect.focus();
-            return;
-        }
-
-        if (!pesan) {
-            setInvalid(pesanTextarea, true);
-            tampilkanStatus("Kolom Pesan dan Kesan wajib diisi.", "error");
-            pesanTextarea.focus();
-            return;
-        }
-
-        if (!hasilContainer.querySelector("h3.judul-hasil")) {
-            const judulHasil = document.createElement("h3");
-            judulHasil.className = "judul-hasil";
-            judulHasil.textContent = "Hasil Masukan";
-            hasilContainer.prepend(judulHasil);
-        }
-
-        const kartuBaru = buatKartuHasil({
-            nama,
-            email,
-            band,
-            pesan,
-            waktu: new Date().toLocaleString("id-ID")
-        });
-
-        const judulEl = hasilContainer.querySelector("h3.judul-hasil");
-        judulEl.insertAdjacentElement("afterend", kartuBaru);
-
-        form.reset();
-        tampilkanStatus("Masukan berhasil dikirim.", "sukses");
-        kartuBaru.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    });
 });
