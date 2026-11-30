@@ -26,7 +26,7 @@ main, section {
     flex-shrink: 0;
 }
 
-/* HEADER & NAVIGASI */
+
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -83,7 +83,7 @@ main, section {
     color: #0d0a07;
 }
 
-/* TYPOGRAPHY & BUTTONS */
+
 .subtitle {
     font-size: 12px;
     letter-spacing: 2px;
@@ -136,7 +136,7 @@ main, section {
     border-top: 1px solid rgba(255, 181, 46, 0.15);
 }
 
-/* FORMULIR & HALAMAN HASIL */
+
 .form-wrapper,
 .hasil-wrapper {
     padding: 45px 8% 60px;
@@ -288,7 +288,7 @@ main, section {
     min-height: 20px;
 }
 
-/* HASIL CARD */
+
 .kartu-hasil {
     background: #0d0a07;
     border: 1px solid rgba(255, 181, 46, 0.5);
