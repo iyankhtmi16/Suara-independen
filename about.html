@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suara Independen - About</title>
+    <link rel="stylesheet" href="about.css">
+</head>
+<body>
+    <div class="page">
+        <header class="navbar">
+            <a href="index.html" class="logo">
+                <img src="logo suara independen.png" alt="Logo Suara Independen">
+                <span>SUARA INDEPENDEN</span>
+            </a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html" class="aktif">About</a></li>
+                    <li><a href="rundown.html">Rundown</a></li>
+                    <li><a href="formulir.html">Formulir</a></li>
+                </ul>
+            </nav>
+            <a href="formulir.html" class="nav-button">Daftar Sekarang</a>
+        </header>
+
+        <section class="about-hero">
+            <div class="about-hero-content">
+                <p class="subtitle">TENTANG FESTIVAL</p>
+                <h1 id="judulAbout">Ruang Merdeka untuk Karya Independen</h1>
+                <p id="deskripsiAbout" class="about-description">
+                    Suara Independen lahir sebagai wadah apresiasi musik independen dan kreativitas lintas komunitas
+                    di lingkungan kampus UIN Mataram—menghadirkan panggung yang jujur, akrab, dan terbuka bagi pendengar
+                    maupun musisi muda.
+                </p>
+
+                <div class="about-actions">
+                    <button type="button" id="btnUbahVisi" class="btn-primary">Ubah Fokus Informasi</button>
+                    <a href="masukan.html" class="btn-secondary">Buka Form Masukan</a>
+                </div>
+            </div>
+
+            <div class="about-card-highlight">
+                <p id="labelHighlight" class="subtitle">VISI UTAMA</p>
+                <h2 id="judulHighlight">Menghubungkan Musisi & Audiens</h2>
+                <p id="isiHighlight">
+                    Bukan sekadar pertunjukan musik, tetapi ruang temu ide, skena lokal, dan energi kolektif
+                    di Open Air Stage, UIN Mataram pada 15 Desember 2026.
+                </p>
+            </div>
+        </section>
+
+        <section class="dom-box">
+            <p class="subtitle">CEK DETAIL KONSEP ACARA</p>
+            <h2>Pilih Pilar Festival untuk Melihat Penjelasan</h2>
+            <p class="dom-desc">Pilih salah satu topik konsep di bawah ini untuk menampilkan detail penyelenggaraan secara dinamis.</p>
+            <div class="dom-controls">
+                <select id="pilihTopikAbout">
+                    <option value="">-- Pilih Pilar Festival --</option>
+                    <option value="skena">01. Skena Lokal & Independen</option>
+                    <option value="atmosfer">02. Atmosfer Kampus Terbuka</option>
+                    <option value="akses">03. Akses Inklusif Mahasiswa</option>
+                </select>
+                <button type="button" id="btnCekTopikAbout" class="btn-primary">Tampilkan Detail</button>
+            </div>
+            <p id="hasilTopikAbout" class="dom-output">Silakan pilih salah satu pilar festival di atas.</p>
+        </section>
+
+        <section class="about-pillars">
+            <p class="subtitle">NILAI & KONSEP</p>
+            <h2>Apa yang Membuat Acara Ini Berbeda?</h2>
+
+            <div class="pillar-grid">
+                <article class="pillar-card">
+                    <h3>01. Skena Lokal & Independen</h3>
+                    <p>Memberi panggung utama bagi proyek musik independen dengan karakter bunyi dan cerita yang autentik.</p>
+                </article>
+
+                <article class="pillar-card">
+                    <h3>02. Atmosfer Kampus Terbuka</h3>
+                    <p>Menggabungkan nuansa sore hingga malam yang hangat di ruang terbuka dengan interaksi yang dekat.</p>
+                </article>
+
+                <article class="pillar-card">
+                    <h3>03. Akses Inklusif Mahasiswa</h3>
+                    <p>Dirancang agar mudah dijangkau civitas akademika dan penikmat musik indie tanpa sekat berlebihan.</p>
+                </article>
+            </div>
+        </section>
+        <footer class="footer-bottom">
+            <p>&copy; 2026 Suara Independen. Seluruh hak cipta dilindungi.</p>
+        </footer>
+    </div>
+    <script src="about.js"></script>
+</body>
+</html>
