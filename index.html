@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suara Independen - Festival Musik Indie</title>
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+    <div class="page">
+        <header class="navbar">
+            <a href="index.html" class="logo">
+                <img src="logo suara independen.png" alt="Logo Suara Independen">
+                <span>SUARA INDEPENDEN</span>
+            </a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="aktif">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="rundown.html">Rundown</a></li>
+                    <li><a href="formulir.html">Formulir</a></li>
+                </ul>
+            </nav>
+            <a href="formulir.html" class="nav-button">Daftar Sekarang</a>
+        </header>
+
+        <section class="hero">
+            <div class="hero-content">
+                <p id="subjudulHome" class="subtitle">FESTIVAL MUSIK INDEPENDEN</p>
+                <h1 id="judulHome">Suara Jujur dari Skena Indie</h1>
+                <p id="deskripsiHome" class="hero-description">
+                    Rayakan energi musik independen, lintas genre, dan komunitas kreatif dalam satu panggung terbuka
+                    yang hangat dan penuh karakter di UIN Mataram.
+                </p>
+                <div class="about-actions">
+                    <button type="button" id="btnUbahHero" class="btn-primary">Tampilkan Info Lokasi & Tanggal</button>
+                    <a href="cari-info.html" class="btn-secondary">Cari Informasi Acara</a>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=1000&q=80"
+                alt="Suasana konser musik independen di panggung terbuka">
+            </div>
+        </section>
+
+        <section class="dom-box">
+            <p class="subtitle">SIMULASI TIKET PER SESI</p>
+            <h2>Hitung Estimasi Biaya Tiket</h2>
+            <p class="dom-desc">Pilih sesi (Sore: Rp 20.000 • Malam: Rp 35.000 • Full Day: Rp 50.000) dan masukkan jumlah tiket untuk menghitung total biaya.</p>
+            <div class="dom-controls">
+                <select id="sesiTiketHome">
+                    <option value="Sore (16.00 - 18.30 WITA)">Sore (Rp 20.000 / tiket)</option>
+                    <option value="Malam (19.00 - 23.00 WITA)">Malam (Rp 35.000 / tiket)</option>
+                    <option value="Full Day (Sore s/d Malam)">Full Day (Rp 50.000 / tiket)</option>
+                </select>
+                <input type="number" id="jumlahTiket" min="1" placeholder="Masukkan jumlah tiket">
+                <button type="button" id="btnHitungTiket" class="btn-primary">Hitung Total</button>
+            </div>
+            <p id="hasilTiket" class="dom-output">Total: Rp 0 (Pilih sesi & masukkan jumlah tiket).</p>
+        </section>
+
+        <section class="inti-penawaran">
+            <p class="subtitle">SOROTAN FESTIVAL</p>
+            <h2>Apa yang Menantimu di Suara Independen?</h2>
+
+            <div class="event-list">
+                <a href="rundown.html" class="event-card">
+                    <h3>Lineup Kurasi Indie</h3>
+                    <p>Penampilan musisi dan band independen terpilih dengan aransemen segar dan penuh karakter.</p>
+                </a>
+
+                <a href="about.html" class="event-card">
+                    <h3>Ruang Komunitas & Karya</h3>
+                    <p>Wadah apresiasi karya mandiri, zine, dan interaksi langsung antara musisi serta audiens.</p>
+                </a>
+
+                <a href="formulir.html" class="event-card">
+                    <h3>Akses & Registrasi Mudah</h3>
+                    <p>Informasi jadwal lengkap dan alur pendaftaran yang jelas untuk seluruh pengunjung.</p>
+                </a>
+            </div>
+        </section>
+        <footer class="footer-bottom">
+            <p>&copy; 2026 Suara Independen. Seluruh hak cipta dilindungi.</p>
+        </footer>
+    </div>
+    <script src="home.js"></script>
+</body>
+</html>
